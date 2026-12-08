@@ -3,7 +3,7 @@
     "description": "Dev-only Kirby 5 and 6 toolbar. Point at an element, write a note, and copy a prompt that names the template, the snippet, and the content field.",
     "type": "kirby-plugin",
     "license": "MIT",
-    "version": "0.3.5",
+    "version": "0.3.6",
     "authors": [
         {
             "name": "Rafael Egli",
