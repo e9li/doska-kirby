@@ -46,7 +46,10 @@ final class Plugin
     public static function before(string $path): void
     {
         $kirby = App::instance();
+        Stacks::reset();
         if (!Gate::webPage($kirby, $path)) {
+            Runtime::$on = false;
+
             return;
         }
         Runtime::$on = true;
@@ -60,6 +63,7 @@ final class Plugin
         }
 
         $kirby = $page->kirby();
+        $html = Stacks::apply($html);
         $html = Frames::template($kirby, $page, $html);
         $file = $page->template()->file();
         $source = is_string($file) ? Paths::relative($file, Paths::project($kirby)) : null;
@@ -72,7 +76,13 @@ final class Plugin
      */
     public static function snippet(App $kirby, string|array|null $name, array $data, bool $slots): mixed
     {
-        $result = self::components($kirby)['snippet']($kirby, $name, $data, $slots);
+        try {
+            $result = self::components($kirby)['snippet']($kirby, $name, $data, $slots);
+        } finally {
+            if (Runtime::$on && !$slots) {
+                Stacks::record($kirby, $name, $data);
+            }
+        }
         if (!Runtime::$on || $slots || !is_string($result)) {
             return $result;
         }

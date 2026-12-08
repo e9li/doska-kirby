@@ -44,6 +44,12 @@ final class Gate
             return false;
         }
 
+        // Kirby 6 Panel preview iframes the public page with this query.
+        $preview = $kirby->request()->get('_preview');
+        if (true === $preview || 'true' === $preview || '1' === $preview) {
+            return false;
+        }
+
         $path = trim($path, '/');
         $prefixes = [
             (string) $kirby->option('panel.slug', 'panel'),

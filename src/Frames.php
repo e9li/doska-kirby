@@ -20,16 +20,17 @@ final class Frames
 {
     /**
      * @param array<string, mixed> $data
+     * @return array{open: string, close: string}|null
      */
-    public static function around(App $kirby, string|array|null $name, array $data, string $html): string
+    public static function frame(App $kirby, string|array|null $name, array $data): ?array
     {
-        if ('' === $html || !str_starts_with(ltrim($html), '<')) {
-            return $html;
+        if (null === $name || !class_exists(\Kirby\Template\Snippet::class)) {
+            return null;
         }
 
         $file = \Kirby\Template\Snippet::file($name);
         if (!is_string($file)) {
-            return $html;
+            return null;
         }
 
         $project = Paths::project($kirby);
@@ -47,7 +48,27 @@ final class Frames
             self::blockExtra($kirby, $data, $project),
         );
 
-        return $open.$html.Comments::close('snippet:'.$label);
+        return [
+            'open' => $open,
+            'close' => Comments::close('snippet:'.$label),
+        ];
+    }
+
+    /**
+     * @param array<string, mixed> $data
+     */
+    public static function around(App $kirby, string|array|null $name, array $data, string $html): string
+    {
+        if ('' === $html || !str_starts_with(ltrim($html), '<')) {
+            return $html;
+        }
+
+        $frame = self::frame($kirby, $name, $data);
+        if (null === $frame) {
+            return $html;
+        }
+
+        return $frame['open'].$html.$frame['close'];
     }
 
     public static function template(App $kirby, Page $page, string $html): string
@@ -120,7 +141,7 @@ final class Frames
             $project.'/vendor',
         ];
 
-        foreach (array_slice(debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS), 0, 24) as $frame) {
+        foreach (array_slice(debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS), 0, 32) as $frame) {
             $file = $frame['file'] ?? '';
             if (!is_string($file) || !str_ends_with($file, '.php')) {
                 continue;
