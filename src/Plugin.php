@@ -23,6 +23,7 @@ final class Plugin
                 'enabled' => true,
                 'allow_remote_access' => false,
                 'dock' => 'bottom',
+                'editor' => 'none',
             ],
             'hooks' => [
                 // Kirby binds the closure to the app. self:: would call App.

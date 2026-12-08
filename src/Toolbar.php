@@ -27,6 +27,10 @@ final class Toolbar
         if (!is_string($dock) || !in_array($dock, ['top', 'right', 'bottom', 'left'], true)) {
             $dock = 'bottom';
         }
+        $editor = $kirby->option('doska.kirby.editor', 'none');
+        if (!is_string($editor) || !in_array($editor, ['none', 'cursor', 'vscode', 'phpstorm'], true)) {
+            $editor = 'none';
+        }
         $config = [
             'engine' => 'kirby',
             'controller' => null,
@@ -34,6 +38,7 @@ final class Toolbar
             'route' => $route,
             'root' => Paths::project($kirby),
             'dock' => $dock,
+            'editor' => $editor,
             'position' => ['bottom' => 16, 'left' => 16, 'top' => null, 'right' => null],
             'notes' => '/_doska/notes',
         ];

@@ -2,9 +2,9 @@
 
 # Doska for Kirby
 
-Dev-only toolbar for a Kirby site. Point at an element, write a note, and copy a prompt that names the PHP snippet and, in content mode, the content file and block. A connected agent can also read and resolve notes through the stateless MCP endpoint.
+Dev-only toolbar for a Kirby 5 or Kirby 6 site. Point at an element, write a note, and copy a prompt that names the PHP snippet and, in content mode, the content file and block. A connected agent can also read and resolve notes through the stateless MCP endpoint.
 
-The plugin does nothing unless Kirby's `debug` option is true. It answers only local requests unless remote access is explicitly enabled.
+The plugin does nothing unless Kirby's `debug` option is true. It answers only local requests unless remote access is explicitly enabled. It has no Panel UI. PHP 8.2 or newer is enough for Kirby 5. Kirby 6 itself needs PHP 8.3 or newer.
 
 ## Install
 
@@ -22,9 +22,12 @@ return [
         'enabled' => true,
         'allow_remote_access' => false,
         'dock' => 'bottom',
+        'editor' => 'none',
     ],
 ];
 ```
+
+`editor` is `none`, `cursor`, `vscode`, or `phpstorm`. Command-click, or Open, opens the file at the line.
 
 A Kirby page has one Dev / Content toggle on the toolbar. Dev leads the prompt with the PHP snippet. Content leads with the content file, field, block id, and block type, so a note can change a title without editing PHP. The choice is saved in the browser.
 

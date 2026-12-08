@@ -1,9 +1,9 @@
 {
     "name": "doska/kirby",
-    "description": "Dev-only Kirby toolbar. Point at an element, write a note, and copy a prompt that names the template, the snippet, and the content field.",
+    "description": "Dev-only Kirby 5 and 6 toolbar. Point at an element, write a note, and copy a prompt that names the template, the snippet, and the content field.",
     "type": "kirby-plugin",
     "license": "MIT",
-    "version": "0.3.3",
+    "version": "0.3.4",
     "authors": [
         {
             "name": "Rafael Egli",
@@ -24,6 +24,9 @@
     "require": {
         "php": ">=8.2",
         "getkirby/composer-installer": "^1.2"
+    },
+    "conflict": {
+        "getkirby/cms": "<5.0 || >=7.0"
     },
     "autoload": {
         "psr-4": {
