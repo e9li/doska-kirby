@@ -28,7 +28,7 @@ final class Toolbar
             $dock = 'bottom';
         }
         $editor = $kirby->option('doska.kirby.editor', 'none');
-        if (!is_string($editor) || !in_array($editor, ['none', 'cursor', 'vscode', 'phpstorm'], true)) {
+        if (!is_string($editor) || !in_array($editor, ['none', 'cursor', 'vscode', 'phpstorm', 'zed'], true)) {
             $editor = 'none';
         }
         $config = [
