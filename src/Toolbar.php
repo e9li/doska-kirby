@@ -49,7 +49,11 @@ final class Toolbar
         );
 
         $script = "\n".'<script type="module" id="doska-toolbar-script" src="/_doska/toolbar.js"></script>'."\n";
-        $element = "\n".'<doska-toolbar id="doska-toolbar" data-config="'.$configAttr.'"></doska-toolbar>'."\n";
+        $element = "\n".Html::pageMarker([
+            'controller' => $config['controller'],
+            'source' => $config['source'],
+            'route' => $config['route'],
+        ])."\n".'<doska-toolbar id="doska-toolbar" data-config="'.$configAttr.'"></doska-toolbar>'."\n";
         if (!str_contains($html, 'id="doska-toolbar-script"')) {
             $html = substr_replace($html, $script, $openAt, 0);
             $closeAt += strlen($script);

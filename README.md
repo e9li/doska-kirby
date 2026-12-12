@@ -27,7 +27,7 @@ return [
 ];
 ```
 
-`editor` is `none`, `cursor`, `vscode`, `phpstorm`, or `zed`. Command-click opens the file at the line. Dev opens the PHP file under `site/`. Content opens the content file under `content/`. Position in the toolbar overrides `editor` for the current browser. Right-click lists the elements under the pointer, including the source file and line, and Open. Help shows the short steps. Select marks notes, Delete removes them, and Delete all removes every note. A snippet that only pushes HTML is framed when Kirby 6 renders that stack. The Panel preview iframe is left alone.
+`editor` is `none`, `cursor`, `vscode`, `phpstorm`, or `zed`. Command-click opens the file at the line. Dev opens the PHP file under `site/`. Content opens the content file under `content/`. Changing pages keeps one prompt. A link click follows the link. Position in the toolbar overrides `editor` for the current browser. Right-click lists the elements under the pointer, including the source file and line, and Open. Help shows the short steps. Select marks notes, Delete removes them, and Delete all removes every note. A snippet that only pushes HTML is framed when Kirby 6 renders that stack. The Panel preview iframe is left alone.
 
 A Kirby page has one Dev / Content toggle on the toolbar. Dev leads the prompt with the PHP snippet. Content leads with the content file, field, block id, and block type, so a note can change a title without editing PHP. The choice is saved in the browser.
 
