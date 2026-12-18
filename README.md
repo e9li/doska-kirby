@@ -27,9 +27,17 @@ return [
 ];
 ```
 
-`editor` is `none`, `cursor`, `vscode`, `phpstorm`, or `zed`. Command-click opens the file at the line. Dev opens the PHP file under `site/`. Content opens the content file under `content/`. Changing pages keeps one prompt. A link click follows the link. Alt+Shift+I starts or stops Inspect. Position in the toolbar overrides `editor` for the current browser. Right-click lists the elements under the pointer, including the source file and line, and Open. Help shows the short steps. Select marks notes, Delete removes them, and Delete all removes every note. A snippet that only pushes HTML is framed when Kirby 6 renders that stack. The Panel preview iframe is left alone.
+`editor` is `none`, `cursor`, `vscode`, `phpstorm`, or `zed`. **Position** overrides the dock and editor for the current browser. The package includes the bundled script, so your site needs no JavaScript build step. The toolbar skips the Panel preview iframe.
 
-A Kirby page has one Dev / Content toggle on the toolbar. Dev leads the prompt with the PHP snippet. Content leads with the content file, field, block id, and block type, so a note can change a title without editing PHP. The choice is saved in the browser.
+## Using the toolbar
+
+Choose **Inspect** (Alt+Shift+I), select an element, describe the change, and click **Copy prompt**. Paste the prompt into your coding assistant. Copy uses only the clipboard.
+
+- **Selecting:** Follow links to collect elements from other pages in the same tab. The draft keeps line breaks and the page each selection came from. Right-click to select a link or parent element from the list.
+- **Dialogs, popovers, and menus:** Open the overlay first, then click **Inspect**. For a hover menu, press Alt+Shift+I without moving the pointer. Select elements, click the prompt to type, and press Escape to return focus to the previous control.
+- **Dev / Content:** Dev points to the PHP snippet under `site/`. Content points to the content file under `content/` and includes the field, block ID, and block type when available. Each selection keeps its own mode. The browser remembers your last choice.
+- **Opening files:** With an editor selected, Command-click (Ctrl-click) or choose **Open** from the right-click list. On Kirby 6, even identical entries pushed onto a stack by different snippets keep their own source frames.
+- **Optional notes:** **Add** saves a note to `site/cache/doska/notes.json` for a connected agent. **Notes** shows replies and numbered element references. Use **Select** and **Delete** to remove specific notes or **Delete all** to clear the list. If a draft exceeds 20 elements or 8,000 characters including reference markers, use **Copy prompt** to keep the whole draft.
 
 See the [canonical Doska README](https://git.e9li.com/e9li/doska) for configuration, source mapping, notes, and agent setup. Development happens in that monorepo; this package repository is generated and is read-only. The published package contains the toolbar asset and all shared PHP classes.
 

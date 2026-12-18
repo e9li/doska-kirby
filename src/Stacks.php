@@ -81,21 +81,46 @@ final class Stacks
 
     public static function apply(string $html): string
     {
+        // Locate each push in the original output. Searching the rewritten
+        // HTML would match the first copy again when the next frame differs.
+        $next = [];
+        $matches = [];
         foreach (self::$notes as $note) {
-            $html = self::wrapOnce($html, $note['chunk'], $note['open'], $note['close']);
+            $chunk = $note['chunk'];
+            $at = self::findUnwrapped($html, $chunk, $note['open'], $next[$chunk] ?? 0);
+            if (false !== $at) {
+                $matches[$at] = $note;
+                $next[$chunk] = $at + strlen($chunk);
+            }
         }
         self::reset();
 
-        return $html;
+        ksort($matches);
+        $offset = 0;
+        $out = '';
+        foreach ($matches as $at => $note) {
+            if ($at < $offset) {
+                continue;
+            }
+            $out .= substr($html, $offset, $at - $offset).$note['open'].$note['chunk'].$note['close'];
+            $offset = $at + strlen($note['chunk']);
+        }
+
+        return $out.substr($html, $offset);
     }
 
     public static function wrapOnce(string $html, string $chunk, string $open, string $close): string
     {
-        if ('' === $chunk) {
-            return $html;
-        }
+        $at = self::findUnwrapped($html, $chunk, $open, 0);
 
-        $from = 0;
+        return false === $at ? $html : substr_replace($html, $open.$chunk.$close, $at, strlen($chunk));
+    }
+
+    private static function findUnwrapped(string $html, string $chunk, string $open, int $from): int|false
+    {
+        if ('' === $chunk) {
+            return false;
+        }
         $length = strlen($chunk);
         $openLength = strlen($open);
         while (false !== ($at = strpos($html, $chunk, $from))) {
@@ -104,10 +129,10 @@ final class Stacks
                 continue;
             }
 
-            return substr_replace($html, $open.$chunk.$close, $at, $length);
+            return $at;
         }
 
-        return $html;
+        return false;
     }
 
     /**
