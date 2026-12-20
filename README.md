@@ -33,7 +33,8 @@ return [
 
 Choose **Inspect** (Alt+Shift+I), select an element, describe the change, and click **Copy prompt**. Paste the prompt into your coding assistant. Copy uses only the clipboard.
 
-- **Selecting:** Follow links to collect elements from other pages in the same tab. The draft keeps line breaks and the page each selection came from. Right-click to select a link or parent element from the list.
+- **Selecting:** With **Inspect** on, click a link to select it. Right-click to choose a parent element.
+- **Across pages:** Turn **Inspect** off, follow a link within the same site and tab, then turn **Inspect** back on. You can continue at the end of your draft. Line breaks and each selection's original page are preserved.
 - **Dialogs, popovers, and menus:** Open the overlay first, then click **Inspect**. For a hover menu, press Alt+Shift+I without moving the pointer. Select elements, click the prompt to type, and press Escape to return focus to the previous control.
 - **Dev / Content:** Dev points to the PHP snippet under `site/`. Content points to the content file under `content/` and includes the field, block ID, and block type when available. Each selection keeps its own mode. The browser remembers your last choice.
 - **Opening files:** With an editor selected, Command-click (Ctrl-click) or choose **Open** from the right-click list. On Kirby 6, even identical entries pushed onto a stack by different snippets keep their own source frames.
