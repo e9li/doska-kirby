@@ -21,13 +21,14 @@ return [
     'doska.kirby' => [
         'enabled' => true,
         'allow_remote_access' => false,
+        'allowed_hosts' => [],
         'dock' => 'bottom',
         'editor' => 'none',
     ],
 ];
 ```
 
-`editor` is `none`, `cursor`, `vscode`, `phpstorm`, or `zed`. **Position** overrides the dock and editor for the current browser. The package includes the bundled script, so your site needs no JavaScript build step. The toolbar skips the Panel preview iframe.
+`editor` is `none`, `cursor`, `vscode`, `phpstorm`, or `zed`. **Settings** overrides the dock and editor for the current browser. `allowed_hosts` is empty by default, so an address such as `http://127.0.0.1:3000` keeps working. Set it to names such as `app.test` or `127.0.0.1` to answer only for those hosts and their subdomains. The package includes the bundled script, so your site needs no JavaScript build step. The toolbar skips the Panel preview iframe.
 
 ## Using the toolbar
 

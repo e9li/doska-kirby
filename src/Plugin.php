@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace Doska\Kirby;
 
+use Doska\Mcp\McpEndpoint;
 use Doska\Mcp\ToolRunner;
+use Doska\Notes\NoteEndpoint;
 use Doska\Notes\NoteStore;
 use Doska\Shared\Files;
+use Doska\Shared\RequestMeta;
 use Kirby\Cms\App;
 use Kirby\Cms\Page;
 use Kirby\Http\Response;
@@ -22,6 +25,7 @@ final class Plugin
             'options' => [
                 'enabled' => true,
                 'allow_remote_access' => false,
+                'allowed_hosts' => [],
                 'dock' => 'bottom',
                 'editor' => 'none',
             ],
@@ -136,9 +140,11 @@ final class Plugin
                     if (!Gate::allowed($kirby)) {
                         return new Response('Not found', 'text/plain', 404);
                     }
-                    $raw = Plugin::raw($kirby);
-                    $accept = (string) ($_SERVER['HTTP_ACCEPT'] ?? '');
-                    $result = Endpoint::mcp(new ToolRunner(Plugin::notesStore($kirby)), $kirby->request()->method(), $raw, $accept);
+                    $result = McpEndpoint::handle(
+                        new ToolRunner(Plugin::notesStore($kirby)),
+                        Plugin::meta($kirby),
+                        'On a Kirby note, mode is dev or content. Dev edits the PHP. Content edits the field named in the element stack.',
+                    );
 
                     return Plugin::respond($result['status'], $result['body']);
                 },
@@ -152,7 +158,7 @@ final class Plugin
         if (!Gate::allowed($kirby)) {
             return new Response('Not found', 'text/plain', 404);
         }
-        $result = Endpoint::notes(self::notesStore($kirby), $kirby->request()->method(), self::raw($kirby), $id);
+        $result = NoteEndpoint::handle(self::notesStore($kirby), self::meta($kirby), $id);
 
         return self::respond($result['status'], $result['body']);
     }
@@ -160,6 +166,42 @@ final class Plugin
     public static function notesStore(App $kirby): NoteStore
     {
         return new NoteStore(Paths::project($kirby), 'site/cache/doska/notes.json');
+    }
+
+    public static function meta(App $kirby): RequestMeta
+    {
+        $header = static fn (string $key): string => is_string($_SERVER[$key] ?? null) ? $_SERVER[$key] : '';
+
+        return new RequestMeta(
+            $kirby->request()->method(),
+            self::raw($kirby),
+            $header('CONTENT_TYPE') ?: $header('HTTP_CONTENT_TYPE'),
+            $header('HTTP_ACCEPT'),
+            $header('HTTP_ORIGIN'),
+            $header('HTTP_SEC_FETCH_SITE'),
+            array_values(array_filter([$header('HTTP_HOST'), $header('HTTP_X_FORWARDED_HOST')])),
+            allowedHosts: self::allowedHosts($kirby),
+        );
+    }
+
+    /**
+     * @return list<string>
+     */
+    public static function allowedHosts(App $kirby): array
+    {
+        $hosts = $kirby->option('doska.kirby.allowed_hosts', []);
+        if (!is_array($hosts)) {
+            return [];
+        }
+
+        $listed = [];
+        foreach ($hosts as $host) {
+            if (is_string($host) && '' !== trim($host)) {
+                $listed[] = $host;
+            }
+        }
+
+        return $listed;
     }
 
     public static function raw(App $kirby): string

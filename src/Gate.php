@@ -19,18 +19,34 @@ final class Gate
         if ($kirby->option('doska.kirby.enabled', true) !== true) {
             return false;
         }
-        if ($kirby->option('doska.kirby.allow_remote_access') === true) {
+        if ($kirby->option('doska.kirby.allow_remote_access') !== true) {
+            $ip = $_SERVER['REMOTE_ADDR'] ?? '';
+            $host = $kirby->request()->url()->host();
+            $local = '127.0.0.1' === $ip || '::1' === $ip || 'localhost' === $host || str_ends_with($host, '.test');
+            if (!$local) {
+                return false;
+            }
+        }
+
+        return self::hostAllowed($kirby);
+    }
+
+    public static function hostAllowed(App $kirby): bool
+    {
+        $hosts = Plugin::allowedHosts($kirby);
+        if ([] === $hosts) {
             return true;
         }
 
-        $ip = $_SERVER['REMOTE_ADDR'] ?? '';
-        if ('127.0.0.1' === $ip || '::1' === $ip) {
-            return true;
+        $host = strtolower($kirby->request()->url()->host());
+        foreach ($hosts as $allowed) {
+            $allowed = strtolower(ltrim(trim($allowed), '.'));
+            if ('' !== $allowed && ($host === $allowed || str_ends_with($host, '.'.$allowed))) {
+                return true;
+            }
         }
 
-        $host = $kirby->request()->url()->host();
-
-        return 'localhost' === $host || str_ends_with($host, '.test');
+        return false;
     }
 
     public static function webPage(App $kirby, string $path): bool
